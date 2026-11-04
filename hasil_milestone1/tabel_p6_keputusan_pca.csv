@@ -1,0 +1,4 @@
+Model,perubahan_MAE_pct,fold_lebih_baik,terbukti_lebih_baik
+Linear Regression (Baseline),10.761063935155562,0,False
+Ridge,9.286284891182142,0,False
+Gradient Boosting,18.300694077366973,0,False
