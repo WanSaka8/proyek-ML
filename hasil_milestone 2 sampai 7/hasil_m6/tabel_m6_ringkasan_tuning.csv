@@ -1,0 +1,7 @@
+Model,Metode_tuning,Implementasi,Hyperparameter_yang_diuji,Jumlah_trial
+Linear Regression,Tanpa tuning (baseline),-,-,1
+Ridge,Grid Search,GridSearchCV,"alpha, target, alpha_bobot",48
+SVR,Bayesian Optimization (TPE),Optuna,"C, epsilon, gamma, target, alpha_bobot",40
+Random Forest,Bayesian Optimization (TPE),Optuna,"n_estimators, max_depth, min_samples_leaf, max_features, target, alpha_bobot",40
+HistGradientBoosting,Bayesian Optimization (TPE),Optuna,"learning_rate, max_iter, max_leaf_nodes, min_samples_leaf, l2_regularization, max_features, target, alpha_bobot",40
+HistGradientBoosting (pembanding metode),Random Search,RandomizedSearchCV,sama dengan Optuna HistGradientBoosting,40

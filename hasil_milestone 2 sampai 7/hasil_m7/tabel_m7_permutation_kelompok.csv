@@ -1,0 +1,6 @@
+Fitur_atau_kelompok,Kolom,Kenaikan_MAE_Rp,Kenaikan_MAE_std,Kenaikan_MAE_pct,Kenaikan_MdAPE_poin,Dipakai_model_fold
+Ukuran bangunan dan lahan,"land_size_m2, building_size_m2, building_land_ratio, luas_per_kamar",2328144029.5985856,205036428.6131431,218.78069999870817,45.92139077355453,5/5
+Lokasi,"city, district, dist_to_center_km",788884685.710569,85705579.55886273,74.13319002767079,13.754195422541198,5/5
+Fasilitas dan daya listrik,"electricity_va, facility_count, carports, garages",197822239.94078055,89370947.83863959,18.58978120740175,3.816520895918829,5/5
+Jumlah ruang,"bedrooms, bathrooms, rasio_kamar_mandi, maid_bedrooms, maid_bathrooms, floors",164531265.51566967,45883015.56767941,15.46135676468347,3.737954667846482,5/5
+Kondisi dan legalitas,"building_age, usia_tidak_diketahui, property_condition, certificate, building_orientation, furnishing",54018673.2440139,23361944.818931807,5.076250865529366,1.8738995309315873,5/5

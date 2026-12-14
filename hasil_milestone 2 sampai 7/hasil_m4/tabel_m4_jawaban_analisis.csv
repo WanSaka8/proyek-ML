@@ -1,0 +1,7 @@
+Pertanyaan,Jawaban berbasis hasil
+1. Apakah model baru memberikan peningkatan performa?,"C2: HGB tuned + target per m²: MAE -5.80% terhadap A, R² 0.711 vs 0.681, RMSE 5.280 vs 5.607 miliar"
+2. Apakah representasi data baru lebih sesuai?,Target per m² pada model A: MAE -3.08% (3/5 fold); pada HGB tuned: -5.63% (3/5 fold). Kategori native (B1) vs A: -0.18%
+3. Apakah peningkatan performa konsisten?,C2: HGB tuned + target per m² unggul pada 4/5 fold; std MAE 0.227 vs 0.271 miliar; terbukti lebih baik menurut aturan keputusan
+4. Apakah kompleksitas model meningkat?,Waktu latih C2: HGB tuned + target per m² 0.3x Experiment A; dimensi input 18 vs 34 kolom
+5. Apa kelemahan pendekatan yang digunakan?,Kerugian absolut vs kuadrat pada HGB: MAE +3.34% (2/5 fold); celah latih-validasi C2: HGB tuned + target per m² 84.2% vs A 77.8%
+6. Model mana yang layak dikembangkan lebih lanjut?,C2: HGB tuned + target per m² — terbukti lebih baik daripada A (MAE turun dan unggul minimal 4/5 fold)

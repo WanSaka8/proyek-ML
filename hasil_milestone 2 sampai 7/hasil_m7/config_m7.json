@@ -1,0 +1,102 @@
+{
+  "model_final": "C2 HGB parameter M4",
+  "alasan": "akurasi setara dengan HistGradientBoosting (Optuna) (tidak terbukti berbeda) dan lebih stabil (CV 19.7% vs 22.3%)",
+  "estimator": "ModelHarga(fitur=['land_size_m2', 'building_size_m2', 'building_land_ratio',\n                  'electricity_va', 'bedrooms', 'bathrooms', 'carports',\n                  'maid_bedrooms', 'maid_bathrooms', 'floors', 'building_age',\n                  'garages', 'facility_count', 'dist_to_center_km', 'city',\n                  'district', 'certificate', 'property_condition',\n                  'building_orientation', 'furnishing', 'luas_per_kamar',\n                  'rasio_kamar_ma...\n                                                                  <__main__.PilihKolom object at 0x7e2ad0214350>),\n                                                                 ('te_district',\n                                                                  Pipeline(steps=[('imputer',\n                                                                                   SimpleImputer(fill_value='Tidak '\n                                                                                                            'diketahui',\n                                                                                                 strategy='constant')),\n                                                                                  ('te',\n                                                                                   TargetEncoder(random_state=42,\n                                                                                                 target_type='continuous'))]),\n                                                                  <__main__.PilihKolom object at 0x7e2ad0216630>)])),\n                                ('model',\n                                 HGBKategorikal(l2_regularization=1.0,\n                                                learning_rate=0.1,\n                                                min_samples_leaf=10))]),\n           target='per_m2')",
+  "parameter_model": {
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1,
+    "loss": "squared_error",
+    "max_features": 1.0,
+    "max_iter": 500,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 10,
+    "random_state": 42
+  },
+  "target": "per_m2",
+  "alpha_bobot": 0.0,
+  "k_iqr": 3.0,
+  "bersihkan": false,
+  "fitur_input": [
+    "land_size_m2",
+    "building_size_m2",
+    "building_land_ratio",
+    "electricity_va",
+    "bedrooms",
+    "bathrooms",
+    "carports",
+    "maid_bedrooms",
+    "maid_bathrooms",
+    "floors",
+    "building_age",
+    "garages",
+    "facility_count",
+    "dist_to_center_km",
+    "city",
+    "district",
+    "certificate",
+    "property_condition",
+    "building_orientation",
+    "furnishing",
+    "luas_per_kamar",
+    "rasio_kamar_mandi",
+    "usia_tidak_diketahui"
+  ],
+  "fitur_terpilih": [
+    "land_size_m2",
+    "building_size_m2",
+    "building_land_ratio",
+    "electricity_va",
+    "bedrooms",
+    "bathrooms",
+    "maid_bedrooms",
+    "maid_bathrooms",
+    "floors",
+    "garages",
+    "facility_count",
+    "dist_to_center_km",
+    "city",
+    "district",
+    "property_condition",
+    "building_orientation",
+    "luas_per_kamar",
+    "rasio_kamar_mandi"
+  ],
+  "evaluasi_test": {
+    "jumlah_rumah": 711,
+    "bootstrap": "n=1000, numpy default_rng(42), kuantil 2,5% dan 97,5%",
+    "acuan_baseline": "Linear Regression M1 (MAE test UTS 2,224,075,757)"
+  },
+  "interpretasi": {
+    "permutation_importance": "data validasi GroupKFold-5, 5 pengulangan, seed 42+fold",
+    "partial_dependence": "400 rumah training acak, fitur ['building_size_m2', 'land_size_m2', 'dist_to_center_km', 'bathrooms']",
+    "efek_lokasi": "rumah standar (median/modus) pada kecamatan dengan >= 10 rumah training"
+  },
+  "robustness": {
+    "gangguan": [
+      "Normal",
+      "Noise luas ±5%",
+      "Noise luas ±10%",
+      "Kecamatan tidak dikenal",
+      "Umur bangunan dihapus"
+    ],
+    "random_state_model": [
+      42,
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "versi": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.16.3",
+    "matplotlib": "3.10.0",
+    "optuna": "5.1.0",
+    "joblib": "1.6.0"
+  },
+  "seed": 42
+}

@@ -1,0 +1,8 @@
+,Tipe,Sumber,Catatan_masalah
+land_size_m2,Numerik,Asli dataset,"redundant (|rho| >= 0,8)"
+building_size_m2,Numerik,Asli dataset,"redundant (|rho| >= 0,8)"
+bedrooms,Numerik,Asli dataset,"redundant (|rho| >= 0,8)"
+bathrooms,Numerik,Asli dataset,"redundant (|rho| >= 0,8)"
+building_age,Numerik,Asli dataset,missing 40.5%
+district,Kategorikal,Asli dataset,kardinalitas tinggi (357 kategori)
+building_orientation,Kategorikal,Asli dataset,missing 46.9%

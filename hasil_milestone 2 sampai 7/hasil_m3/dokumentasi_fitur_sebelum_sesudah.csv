@@ -1,0 +1,24 @@
+,Sumber,Tipe,Encoding_A_dan_M1,Encoding_B,Ada_di_A,Ada_di_M1,Ada_di_B
+land_size_m2,Asli dataset,Numerik,log1p + scaler,log1p + scaler,Ya,Ya,Ya
+building_size_m2,Asli dataset,Numerik,log1p + scaler,log1p + scaler,Ya,Ya,Ya
+bedrooms,Asli dataset,Numerik,scaler,scaler,Ya,Ya,Ya
+bathrooms,Asli dataset,Numerik,scaler,scaler,Ya,Ya,Ya
+carports,Asli dataset,Numerik,scaler,scaler,Ya,Ya,Ya
+maid_bedrooms,Asli dataset,Numerik,scaler,scaler,Ya,Ya,Ya
+maid_bathrooms,Asli dataset,Numerik,scaler,scaler,Ya,Ya,Ya
+floors,Asli dataset,Numerik,scaler,scaler,Ya,Ya,Ya
+building_age,Asli dataset,Numerik,scaler,scaler,Ya,Ya,Ya
+garages,Asli dataset,Numerik,scaler,scaler,Ya,Ya,Ya
+city,Asli dataset,Kategorikal,one-hot (min_frequency=10),one-hot (min_frequency=10),Ya,Ya,Ya
+district,Asli dataset,Kategorikal,one-hot (min_frequency=10),target encoding + scaler,Ya,Ya,Ya
+certificate,Asli dataset,Kategorikal,one-hot (min_frequency=10),one-hot (min_frequency=10),Ya,Ya,Ya
+property_condition,Asli dataset,Kategorikal,one-hot (min_frequency=10),one-hot (min_frequency=10),Ya,Ya,Ya
+building_orientation,Asli dataset,Kategorikal,one-hot (min_frequency=10),one-hot (min_frequency=10),Ya,Ya,Ya
+furnishing,Asli dataset,Kategorikal,one-hot (min_frequency=10),one-hot (min_frequency=10),Ya,Ya,Ya
+building_land_ratio,Turunan Milestone 1,Numerik,log1p + scaler,log1p + scaler,-,Ya,Ya
+electricity_va,Turunan Milestone 1,Numerik,log1p + scaler,log1p + scaler,-,Ya,Ya
+facility_count,Turunan Milestone 1,Numerik,scaler,scaler,-,Ya,Ya
+dist_to_center_km,Turunan Milestone 1,Numerik,scaler,scaler,-,Ya,Ya
+luas_per_kamar,Baru Milestone 3,Numerik,log1p + scaler,log1p + scaler,-,-,Ya
+rasio_kamar_mandi,Baru Milestone 3,Numerik,scaler,scaler,-,-,Ya
+usia_tidak_diketahui,Baru Milestone 3,Numerik,scaler,scaler,-,-,Ya

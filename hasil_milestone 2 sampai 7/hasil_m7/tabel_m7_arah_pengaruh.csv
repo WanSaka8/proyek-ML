@@ -1,0 +1,14 @@
+Fitur,Arah_harapan,Grid_P10_P90,Perubahan_PD_P10_ke_P90_pct,Arah_model,Dipakai_model_final,Sesuai_harapan
+land_size_m2,+,60 → 396.4,101.27859359282634,+,True,Ya
+building_size_m2,+,42 → 439.2,373.66755889155854,+,True,Ya
+bedrooms,±,2 → 5,-2.6961186727563757,-,True,Ya
+bathrooms,+,1 → 4,13.80001231909409,+,True,Ya
+carports,+,0 → 2,0.0,≈0,False,Netral
+garages,+,0 → 2,0.06400312035614864,≈0,True,Netral
+maid_bedrooms,+,0 → 1,2.6359518238111113,+,True,Ya
+maid_bathrooms,+,0 → 1,3.1569254156215365,+,True,Ya
+floors,±,1 → 3,12.89704283374613,+,True,Ya
+building_age,-,0 → 12,0.0,≈0,False,Netral
+electricity_va,+,1300 → 6600,35.65506427712286,+,True,Ya
+facility_count,+,2 → 13,2.7279854862773956,+,True,Ya
+dist_to_center_km,-,11.5047 → 38.227,-17.1832162886703,-,True,Ya

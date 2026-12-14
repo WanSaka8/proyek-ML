@@ -1,0 +1,64 @@
+{
+  "model_didiagnosis": "C2: HGB tuned + target per m²",
+  "konfigurasi_fitur": "D: Engineered + Selected",
+  "k_seleksi_mi": 18,
+  "pembanding": [
+    "C2: HGB tuned + target per m²",
+    "A: Previous best",
+    "Linear Regression (M1)"
+  ],
+  "validasi": "GroupKFold-5",
+  "seed": 42,
+  "eksperimen_1": "APE: akurat <=10%, cukup 10-20%, meleset 20-50%, sangat meleset >50%; residual log",
+  "eksperimen_2": [
+    "Rentang harga",
+    "Luas bangunan",
+    "Kota",
+    "Kelangkaan kecamatan",
+    "Listing kembar",
+    "Umur bangunan kosong"
+  ],
+  "eksperimen_3": {
+    "toleransi_pct": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+    ],
+    "pengali_iqr": [
+      "1.5",
+      "2.0",
+      "3.0",
+      "5.0",
+      "None"
+    ]
+  },
+  "eksperimen_4": "predicted vs actual, residual vs prediksi/aktual, median residual per desil",
+  "eksperimen_5": {
+    "fraksi_data_latih": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ]
+  },
+  "eksperimen_6": {
+    "seed_pengacakan_grup": [
+      1,
+      2,
+      3
+    ],
+    "gangguan": [
+      "Normal",
+      "Noise luas ±5%",
+      "Noise luas ±10%",
+      "Kecamatan tidak dikenal",
+      "Umur bangunan dihapus"
+    ]
+  }
+}

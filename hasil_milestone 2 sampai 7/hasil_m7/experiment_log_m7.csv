@@ -1,0 +1,2 @@
+Run,Tanggal,Milestone,Model,Konfigurasi,Validasi,Jumlah_fold,Seed,MAE_mean,MAE_std,RMSE_mean,R2_mean,R2_std,MAPE_mean,PPE20_mean,MAE_train_mean,Waktu_latih_detik,Catatan
+M7-01,2026-12-14,M7,C2 HGB parameter M4,Model per fold,GroupKFold-5,5,42,1064145068.3777558,226697779.29393,5279557757.101,0.7111709010756828,0.11928081377496542,23.139427389228832,61.10411148790812,167934408.64036494,2.030416036400129,Model per fold untuk permutation importance

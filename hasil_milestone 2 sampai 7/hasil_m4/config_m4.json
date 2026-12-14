@@ -1,0 +1,96 @@
+{
+  "experiment_A": {
+    "model": "Gradient Boosting (tuned M1)",
+    "parameter": "GradientBoostingRegressor(learning_rate=0.05, max_depth=5, min_samples_leaf=5,\n                          n_estimators=800, random_state=42)",
+    "konfigurasi_fitur": "D: Engineered + Selected",
+    "fitur": [
+      "land_size_m2",
+      "building_size_m2",
+      "building_land_ratio",
+      "electricity_va",
+      "bedrooms",
+      "bathrooms",
+      "carports",
+      "maid_bedrooms",
+      "maid_bathrooms",
+      "floors",
+      "building_age",
+      "garages",
+      "facility_count",
+      "dist_to_center_km",
+      "city",
+      "district",
+      "certificate",
+      "property_condition",
+      "building_orientation",
+      "furnishing",
+      "luas_per_kamar",
+      "rasio_kamar_mandi",
+      "usia_tidak_diketahui"
+    ],
+    "target_encoding_district": true,
+    "k_seleksi_mi": 18
+  },
+  "B1_hgb": {
+    "ruang_random_search": {
+      "learning_rate": [
+        0.03,
+        0.05,
+        0.1
+      ],
+      "max_iter": [
+        300,
+        500,
+        800
+      ],
+      "max_leaf_nodes": [
+        15,
+        31,
+        63
+      ],
+      "min_samples_leaf": [
+        10,
+        20,
+        40
+      ],
+      "l2_regularization": [
+        0.0,
+        0.1,
+        1.0,
+        5.0
+      ],
+      "max_features": [
+        0.5,
+        0.8,
+        1.0
+      ]
+    },
+    "n_iter": 15,
+    "parameter_terbaik": {
+      "min_samples_leaf": 10.0,
+      "max_leaf_nodes": 31.0,
+      "max_iter": 500.0,
+      "max_features": 1.0,
+      "learning_rate": 0.1,
+      "l2_regularization": 1.0
+    },
+    "representasi": "numerik passthrough (NaN native), kategori OrdinalEncoder(min_frequency=10) sebagai kategori native"
+  },
+  "B2_loss": "HistGradientBoosting loss=absolute_error, parameter lain = B1 terbaik",
+  "B3_target": "log(harga / luas bangunan), luas dibatasi minimal 10 m2; prediksi = exp(prediksi + log(luas))",
+  "C1_stacking": {
+    "base": [
+      "LinearRegression",
+      "HGB tuned",
+      "SVR(C=3.9879, cache_size=500, epsilon=0.01, gamma=0.005)"
+    ],
+    "meta": "Ridge(alpha=1.0)",
+    "cv_internal": 5
+  },
+  "C2": "HGB tuned + target harga per m2",
+  "validasi": "GroupKFold-5",
+  "seed": 42,
+  "aturan_keputusan": "Lebih baik jika rata-rata MAE turun DAN unggul pada >= 4 dari 5 fold",
+  "eksperimen_terbaik_mae": "C2: HGB tuned + target per m²",
+  "rekomendasi_p12": "C2: HGB tuned + target per m²"
+}

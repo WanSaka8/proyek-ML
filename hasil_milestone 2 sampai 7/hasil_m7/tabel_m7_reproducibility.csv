@@ -1,0 +1,8 @@
+Pemeriksaan,Hasil,Lolos
+Model final dilatih ulang dengan seed yang sama,selisih prediksi maksimum Rp0.000000,True
+Model final dimuat ulang dari model_final.joblib,selisih prediksi maksimum Rp0.000000,True
+MAE test Linear Regression sama dengan laporan UTS (Rp2.224.075.757),"Rp2,224,075,757",True
+Hasil kunci Milestone 1-5 direproduksi melalui ModelHarga (Bagian 6.3.1),11 dari 11 identik,True
+Hasil Bagian 2-5 run ini sama dengan run pertama Milestone 2-5,11 dari 11 identik,True
+MD5 dataset sama dengan Milestone 1,6965a83e316713b5d7565dec3590e17a,True
+Verifikasi MAE Linear Regression GroupKFold-5 (Bagian 6.2),"Rp1,218,035,828",True

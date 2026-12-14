@@ -1,0 +1,172 @@
+{
+  "model_kandidat": {
+    "Linear Regression": "LinearRegression()",
+    "Gradient Boosting (tuned M1)": "GradientBoostingRegressor(learning_rate=0.05, max_depth=5, min_samples_leaf=5,\n                          n_estimators=800, random_state=42)",
+    "SVR (tuned)": "SVR(C=3.9879, cache_size=500, epsilon=0.01, gamma=0.005)"
+  },
+  "konfigurasi_fitur": {
+    "A: Original": {
+      "fitur": [
+        "land_size_m2",
+        "building_size_m2",
+        "bedrooms",
+        "bathrooms",
+        "carports",
+        "maid_bedrooms",
+        "maid_bathrooms",
+        "floors",
+        "building_age",
+        "garages",
+        "city",
+        "district",
+        "certificate",
+        "property_condition",
+        "building_orientation",
+        "furnishing"
+      ],
+      "target_encoding_district": false,
+      "seleksi_mi": false
+    },
+    "Ref: Fitur M1/M2": {
+      "fitur": [
+        "land_size_m2",
+        "building_size_m2",
+        "building_land_ratio",
+        "electricity_va",
+        "bedrooms",
+        "bathrooms",
+        "carports",
+        "maid_bedrooms",
+        "maid_bathrooms",
+        "floors",
+        "building_age",
+        "garages",
+        "facility_count",
+        "dist_to_center_km",
+        "city",
+        "district",
+        "certificate",
+        "property_condition",
+        "building_orientation",
+        "furnishing"
+      ],
+      "target_encoding_district": false,
+      "seleksi_mi": false
+    },
+    "B: Engineered": {
+      "fitur": [
+        "land_size_m2",
+        "building_size_m2",
+        "building_land_ratio",
+        "electricity_va",
+        "bedrooms",
+        "bathrooms",
+        "carports",
+        "maid_bedrooms",
+        "maid_bathrooms",
+        "floors",
+        "building_age",
+        "garages",
+        "facility_count",
+        "dist_to_center_km",
+        "city",
+        "district",
+        "certificate",
+        "property_condition",
+        "building_orientation",
+        "furnishing",
+        "luas_per_kamar",
+        "rasio_kamar_mandi",
+        "usia_tidak_diketahui"
+      ],
+      "target_encoding_district": true,
+      "seleksi_mi": false
+    },
+    "C: Selected (dari A)": {
+      "fitur": [
+        "land_size_m2",
+        "building_size_m2",
+        "bedrooms",
+        "bathrooms",
+        "carports",
+        "maid_bedrooms",
+        "maid_bathrooms",
+        "floors",
+        "building_age",
+        "garages",
+        "city",
+        "district",
+        "certificate",
+        "property_condition",
+        "building_orientation",
+        "furnishing"
+      ],
+      "target_encoding_district": false,
+      "seleksi_mi": true
+    },
+    "D: Engineered + Selected": {
+      "fitur": [
+        "land_size_m2",
+        "building_size_m2",
+        "building_land_ratio",
+        "electricity_va",
+        "bedrooms",
+        "bathrooms",
+        "carports",
+        "maid_bedrooms",
+        "maid_bathrooms",
+        "floors",
+        "building_age",
+        "garages",
+        "facility_count",
+        "dist_to_center_km",
+        "city",
+        "district",
+        "certificate",
+        "property_condition",
+        "building_orientation",
+        "furnishing",
+        "luas_per_kamar",
+        "rasio_kamar_mandi",
+        "usia_tidak_diketahui"
+      ],
+      "target_encoding_district": true,
+      "seleksi_mi": true
+    }
+  },
+  "fitur_baru_m3": [
+    "luas_per_kamar",
+    "rasio_kamar_mandi",
+    "usia_tidak_diketahui",
+    "district (target encoding)"
+  ],
+  "seleksi": {
+    "metode": "mutual information per fold (SeleksiMI)",
+    "grid_k": {
+      "C: Selected (dari A)": [
+        4,
+        7,
+        10,
+        13
+      ],
+      "D: Engineered + Selected": [
+        6,
+        10,
+        14,
+        18
+      ]
+    },
+    "aturan_k": "k terkecil dengan MAE <= 1,005 x MAE k terbaik",
+    "k_terpilih": {
+      "C: Selected (dari A) | Gradient Boosting (tuned M1)": 13,
+      "C: Selected (dari A) | Linear Regression": 10,
+      "C: Selected (dari A) | SVR (tuned)": 13,
+      "D: Engineered + Selected | Gradient Boosting (tuned M1)": 18,
+      "D: Engineered + Selected | Linear Regression": 18,
+      "D: Engineered + Selected | SVR (tuned)": 18
+    }
+  },
+  "aturan_keputusan_konfigurasi": "MAE terendah; konfigurasi berdimensi lebih kecil dipilih jika MAE dalam +0,5%",
+  "validasi": "GroupKFold-5",
+  "seed": 42
+}

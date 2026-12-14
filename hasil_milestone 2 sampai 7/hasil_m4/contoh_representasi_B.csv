@@ -1,0 +1,19 @@
+,Rumah 1,Rumah 2,Rumah 3
+num__land_size_m2,60.0,84.0,54.0
+num__building_size_m2,36.0,54.0,63.0
+num__building_land_ratio,0.6,0.6428571428571429,1.1666666666666667
+num__electricity_va,1300.0,1300.0,2200.0
+num__bedrooms,2.0,2.0,3.0
+num__bathrooms,1.0,2.0,2.0
+num__carports,1.0,0.0,1.0
+num__maid_bedrooms,0.0,1.0,0.0
+num__maid_bathrooms,0.0,0.0,0.0
+num__floors,1.0,1.0,2.0
+num__garages,0.0,1.0,0.0
+num__facility_count,5.0,2.0,13.0
+num__dist_to_center_km,19.558068035062707,28.03128192622455,16.209049948759166
+num__rasio_kamar_mandi,0.5,1.0,0.6666666666666666
+num__luas_per_kamar,18.0,27.0,21.0
+cat__city,0.0,8.0,0.0
+cat__property_condition,2.0,-1.0,2.0
+te_district__district,20.887990479611936,20.801073915546645,20.88967291411287

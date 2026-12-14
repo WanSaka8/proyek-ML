@@ -1,0 +1,31 @@
+Pencarian,Hyperparameter,Spearman_rho_vs_MAE,Keterangan
+Ridge,alpha_bobot,0.5617562144802357,nilai trial terbaik 0.5
+Ridge,alpha,0.25334367704536775,nilai trial terbaik 1.0
+Ridge,target,,per_m2: median MAE 1.219 M (24 trial); total: median MAE 1.221 M (24 trial)
+SVR,C,0.2311444652908068,nilai trial terbaik 6.840192950467653
+SVR,epsilon,-0.24108818011257038,nilai trial terbaik 0.16464309492644866
+SVR,gamma,-0.326266416510319,nilai trial terbaik 0.011170305291907852
+SVR,target,,per_m2: median MAE 1.171 M (35 trial); total: median MAE 1.244 M (5 trial)
+SVR,alpha_bobot,0.3416510318949344,nilai trial terbaik 0.22800052437654406
+Random Forest,n_estimators,-0.6576210749652409,nilai trial terbaik 500
+Random Forest,max_depth,-0.1526740692983091,nilai trial terbaik 17
+Random Forest,min_samples_leaf,0.8501966762927821,nilai trial terbaik 1
+Random Forest,max_features,0.14146341463414636,nilai trial terbaik 0.6216316699305664
+Random Forest,target,,per_m2: median MAE 1.116 M (29 trial); total: median MAE 1.276 M (11 trial)
+Random Forest,alpha_bobot,-0.003564727954971858,nilai trial terbaik 0.5862693560142881
+HistGradientBoosting,learning_rate,-0.1812382739212008,nilai trial terbaik 0.058485517522248
+HistGradientBoosting,max_iter,-0.2356672036047406,nilai trial terbaik 550
+HistGradientBoosting,max_leaf_nodes,-0.5295755339039946,nilai trial terbaik 54
+HistGradientBoosting,min_samples_leaf,0.6161224548307239,nilai trial terbaik 10
+HistGradientBoosting,l2_regularization,-0.2864915572232646,nilai trial terbaik 0.05946725078984827
+HistGradientBoosting,max_features,-0.47148217636022516,nilai trial terbaik 0.9355611851154986
+HistGradientBoosting,target,,per_m2: median MAE 1.056 M (37 trial); total: median MAE 1.138 M (3 trial)
+HistGradientBoosting,alpha_bobot,0.3407129455909944,nilai trial terbaik 0.3083683981406081
+HistGradientBoosting (Random Search),alpha_bobot,-0.2033771106941839,nilai trial terbaik 0.07697990982879299
+HistGradientBoosting (Random Search),l2_regularization,0.2615384615384616,nilai trial terbaik 0.014421346497969485
+HistGradientBoosting (Random Search),learning_rate,-0.1028142589118199,nilai trial terbaik 0.01620890700720353
+HistGradientBoosting (Random Search),max_features,-0.04915572232645404,nilai trial terbaik 0.950788356639801
+HistGradientBoosting (Random Search),max_iter,-0.3105960635006865,nilai trial terbaik 700
+HistGradientBoosting (Random Search),max_leaf_nodes,-0.09834688195720641,nilai trial terbaik 63
+HistGradientBoosting (Random Search),min_samples_leaf,0.10258095920635328,nilai trial terbaik 10
+HistGradientBoosting (Random Search),target,,per_m2: median MAE 1.092 M (20 trial); total: median MAE 1.178 M (20 trial)

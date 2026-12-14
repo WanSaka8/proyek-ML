@@ -1,0 +1,4 @@
+Model,"FE: B vs A, MAE (%)",FE: fold menang,FE terbukti lebih baik,"FS: C vs A, MAE (%)","FS: D vs B, MAE (%)",FS (D vs B) fold menang,Fitur A → C,Fitur B → D,Dimensi A / B / C / D
+Linear Regression,-0.6357894611989118,3,False,-0.4146420568062136,-0.35108356736459845,3,16 → 10,23 → 18,103 / 54 / 80 / 34
+Gradient Boosting (tuned M1),-10.57197993601084,5,True,0.7634618781936381,-0.7731245957635928,3,16 → 13,23 → 18,103 / 54 / 88 / 34
+SVR (tuned),-3.342849836749463,4,True,-1.113740117558775,1.1372221039637473,2,16 → 13,23 → 18,103 / 54 / 88 / 34

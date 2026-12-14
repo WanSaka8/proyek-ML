@@ -1,0 +1,30 @@
+Keterangan,Nilai
+R1 Reproduksi M1-M5 identik,11 / 11
+R2 Verifikasi MAE LR GroupKFold-5,"1,218,035,828"
+M6-1 Keputusan pengali IQR,3.0
+M6-2 Keputusan pembersihan nilai tidak wajar,False
+M6-3 Keputusan representasi kecamatan,TE hierarkis
+M6-4 Ridge terbaik,"alpha_bobot=0.5, alpha=1, target=per_m2 | CV MAE 1,214,979,068 ± 247,235,739"
+M6-4 SVR terbaik,"C=6.84, epsilon=0.1646, gamma=0.01117, target=per_m2, alpha_bobot=0.228 | CV MAE 1,132,151,485 ± 227,725,326"
+M6-4 Random Forest terbaik,"n_estimators=500, max_depth=17, min_samples_leaf=1, max_features=0.6216, target=per_m2, alpha_bobot=0.5863 | CV MAE 1,089,207,605 ± 228,873,741"
+M6-4 HistGradientBoosting terbaik,"learning_rate=0.05849, max_iter=550, max_leaf_nodes=54, min_samples_leaf=10, l2_regularization=0.05947, max_features=0.9356, target=per_m2, alpha_bobot=0.3084 | CV MAE 1,026,627,517 ± 216,554,895"
+M6-4 HistGradientBoosting (Random Search) terbaik,"alpha_bobot=0.07698, l2_regularization=0.01442, learning_rate=0.01621, max_features=0.9508, max_iter=700, max_leaf_nodes=63, min_samples_leaf=10, target=per_m2 | CV MAE 1,060,454,783 ± 226,757,719"
+M6-5 Optuna vs Random Search HGB (MAE terbaik),"1,026,627,517 vs 1,060,454,783"
+M6-6 Model final,C2 HGB parameter M4
+M6-7 Alasan model final,akurasi setara dengan HistGradientBoosting (Optuna) (tidak terbukti berbeda) dan lebih stabil (CV 19.7% vs 22.3%)
+M6-8 MAE model final GroupKFold-5 / 15 fold,"1,064,145,068 ± 226,697,779 / 1,084,085,848 ± 213,441,900"
+M6-9 Model final vs baseline (15 fold),-12.12% (15/15)
+M6-10 Model final vs C2 parameter M4 (15 fold),+0.00% (0/15)
+M6-11 Celah latih-validasi model final (%),84.2
+M7-1 MAE test model final [CI95],"1,879,338,202 [822,862,542 – 3,738,736,573]"
+M7-2 R2 test model final [CI95],0.113 [0.033 – 0.836]
+M7-3 MAPE / MdAPE / PPE20 test (%),19.30 / 11.85 / 69.6
+M7-4 MAE test baseline LR (sama dengan UTS),"2,224,075,757 (True)"
+M7-5 Selisih MAE final - baseline [CI95],"-344,737,555 [-547,519,283 – -184,447,941]"
+M7-6 Tiga fitur terpenting (permutation),"building_size_m2, building_land_ratio, district"
+M7-7 Kelompok fitur terpenting,Ukuran bangunan dan lahan
+M7-8 Porsi kesalahan 5% rumah test teratas (%),78.9
+M7-9 Kenaikan MAE test saat kecamatan tidak dikenal (%),16.03
+M7-10 Reproducibility lolos,7 / 7
+R3 MD5 dataset,6965a83e316713b5d7565dec3590e17a
+R4 Waktu jalan seluruh notebook M2-M7 (menit),85.7

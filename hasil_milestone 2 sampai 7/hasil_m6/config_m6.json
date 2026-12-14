@@ -1,0 +1,298 @@
+{
+  "dataset": {
+    "file": "jabodetabek_house_price.csv",
+    "md5": "6965a83e316713b5d7565dec3590e17a",
+    "jumlah_rumah": 3552,
+    "training": 2841,
+    "test_dikunci": 711,
+    "split": "train_test_split test_size=0.2, random_state=42"
+  },
+  "validasi": {
+    "tuning": "GroupKFold-5 utama (identik dengan Milestone 1-5)",
+    "keputusan_dan_perbandingan": "GroupKFold berulang 3 x 5 (grup diacak dengan seed [1, 2, 3])",
+    "kunci_grup": "district|land_size_m2|building_size_m2|bedrooms|bathrooms",
+    "grup_kembar": 326
+  },
+  "scoring": {
+    "fungsi_objektif": "MAE rata-rata GroupKFold-5 dalam Rupiah (neg_mean_absolute_error)",
+    "metrik_tambahan": [
+      "RMSE",
+      "R2",
+      "MAPE",
+      "MdAPE",
+      "PPE10",
+      "PPE20"
+    ]
+  },
+  "random_state": {
+    "seed_global": 42,
+    "optuna_sampler": "TPESampler(seed=42, n_startup_trials=10, multivariate=True)",
+    "random_search": "RandomizedSearchCV(random_state=42)",
+    "model": 42,
+    "target_encoder": 42,
+    "mutual_information": 42,
+    "seed_fold_berulang": [
+      1,
+      2,
+      3
+    ]
+  },
+  "pipeline": "ModelHarga: kolom fitur -> pembersihan (opsional) -> pembuangan anomali (fit saja) -> target -> SeleksiMI (konfigurasi D) -> ColumnTransformer -> model; prediksi dalam Rupiah",
+  "keputusan_preprocessing": {
+    "pengali_iqr": 3.0,
+    "pembersihan_nilai_tidak_wajar": false,
+    "batas_tidak_wajar": {
+      "bedrooms": 50,
+      "bathrooms": 50,
+      "garages": 20,
+      "carports": 20,
+      "dist_to_center_km": 100
+    },
+    "representasi_kecamatan": "hierarkis"
+  },
+  "kandidat": {
+    "Ridge": "ModelHarga(fitur=['land_size_m2', 'building_size_m2', 'building_land_ratio',\n                  'electricity_va', 'bedrooms', 'bathrooms', 'carports',\n                  'maid_bedrooms', 'maid_bathrooms', 'floors', 'building_age',\n                  'garages', 'facility_count', 'dist_to_center_km', 'city',\n                  'district', 'certificate', 'property_condition',\n                  'building_orientation', 'furnishing'],\n           pipa=Pipeline(steps=[('prep',\n                                 Co...\n                                                                                   SimpleImputer(strategy='median')),\n                                                                                  ('scaler',\n                                                                                   StandardScaler())]),\n                                                                  <__main__.PilihKolom object at 0x7e2ab3f64710>),\n                                                                 ('cat',\n                                                                  Pipeline(steps=[('imputer',\n                                                                                   SimpleImputer(fill_value='Tidak '\n                                                                                                            'diketahui',\n                                                                                                 strategy='constant')),\n                                                                                  ('encoder',\n                                                                                   OneHotEncoder(handle_unknown='infrequent_if_exist',\n                                                                                                 min_frequency=10))]),\n                                                                  <__main__.PilihKolom object at 0x7e2ab3f64b30>)])),\n                                ('model', Ridge())]))",
+    "SVR": "ModelHarga(fitur=['land_size_m2', 'building_size_m2', 'building_land_ratio',\n                  'electricity_va', 'bedrooms', 'bathrooms', 'carports',\n                  'maid_bedrooms', 'maid_bathrooms', 'floors', 'building_age',\n                  'garages', 'facility_count', 'dist_to_center_km', 'city',\n                  'district', 'certificate', 'property_condition',\n                  'building_orientation', 'furnishing', 'luas_per_kamar',\n                  'rasio_kamar_ma...\n                                                                                   SimpleImputer(fill_value='Tidak '\n                                                                                                            'diketahui',\n                                                                                                 strategy='constant')),\n                                                                                  ('encoder',\n                                                                                   OneHotEncoder(handle_unknown='infrequent_if_exist',\n                                                                                                 min_frequency=10))]),\n                                                                  <__main__.PilihKolom object at 0x7e2ab3f64ef0>),\n                                                                 ('te_district',\n                                                                  Pipeline(steps=[('te',\n                                                                                   TEHierarkis()),\n                                                                                  ('scaler',\n                                                                                   StandardScaler())]),\n                                                                  <__main__.PilihKolom object at 0x7e2ab3f64710>)])),\n                                ('model', SVR(cache_size=500))]))",
+    "Random Forest": "ModelHarga(fitur=['land_size_m2', 'building_size_m2', 'building_land_ratio',\n                  'electricity_va', 'bedrooms', 'bathrooms', 'carports',\n                  'maid_bedrooms', 'maid_bathrooms', 'floors', 'building_age',\n                  'garages', 'facility_count', 'dist_to_center_km', 'city',\n                  'district', 'certificate', 'property_condition',\n                  'building_orientation', 'furnishing', 'luas_per_kamar',\n                  'rasio_kamar_ma...\n                                                                                                            'diketahui',\n                                                                                                 strategy='constant')),\n                                                                                  ('encoder',\n                                                                                   OneHotEncoder(handle_unknown='infrequent_if_exist',\n                                                                                                 min_frequency=10))]),\n                                                                  <__main__.PilihKolom object at 0x7e2ab3f64ef0>),\n                                                                 ('te_district',\n                                                                  Pipeline(steps=[('te',\n                                                                                   TEHierarkis()),\n                                                                                  ('scaler',\n                                                                                   StandardScaler())]),\n                                                                  <__main__.PilihKolom object at 0x7e2ab3f64710>)])),\n                                ('model',\n                                 RandomForestRegressor(n_jobs=-1,\n                                                       random_state=42))]))",
+    "HistGradientBoosting": "ModelHarga(fitur=['land_size_m2', 'building_size_m2', 'building_land_ratio',\n                  'electricity_va', 'bedrooms', 'bathrooms', 'carports',\n                  'maid_bedrooms', 'maid_bathrooms', 'floors', 'building_age',\n                  'garages', 'facility_count', 'dist_to_center_km', 'city',\n                  'district', 'certificate', 'property_condition',\n                  'building_orientation', 'furnishing', 'luas_per_kamar',\n                  'rasio_kamar_ma...\n                                 ColumnTransformer(sparse_threshold=0,\n                                                   transformers=[('num',\n                                                                  'passthrough',\n                                                                  <__main__.PilihKolom object at 0x7e2ab85faab0>),\n                                                                 ('cat',\n                                                                  OrdinalEncoder(encoded_missing_value=-1,\n                                                                                 handle_unknown='use_encoded_value',\n                                                                                 min_frequency=10,\n                                                                                 unknown_value=-1),\n                                                                  <__main__.PilihKolom object at 0x7e2ab85fa8d0>),\n                                                                 ('te_district',\n                                                                  TEHierarkis(),\n                                                                  <__main__.PilihKolom object at 0x7e2ab85fb9b0>)])),\n                                ('model', HGBKategorikal())]))"
+  },
+  "ruang_pencarian": [
+    {
+      "Model": "Ridge",
+      "Hyperparameter": "alpha",
+      "Rentang_nilai": "0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30",
+      "Distribusi": "grid (8 nilai)",
+      "Peran": "Kekuatan regularisasi L2"
+    },
+    {
+      "Model": "Ridge",
+      "Hyperparameter": "target",
+      "Rentang_nilai": "total, per_m2",
+      "Distribusi": "grid (2 nilai)",
+      "Peran": "Representasi target: log harga atau log harga per m² bangunan"
+    },
+    {
+      "Model": "Ridge",
+      "Hyperparameter": "alpha_bobot",
+      "Rentang_nilai": "0, 0.5, 1",
+      "Distribusi": "grid (3 nilai)",
+      "Peran": "Bobot sampel (harga/median)^alpha; 0 = tanpa bobot"
+    },
+    {
+      "Model": "SVR",
+      "Hyperparameter": "C",
+      "Rentang_nilai": "0.3 - 300",
+      "Distribusi": "log-seragam",
+      "Peran": "Penalti kesalahan di luar pita epsilon"
+    },
+    {
+      "Model": "SVR",
+      "Hyperparameter": "epsilon",
+      "Rentang_nilai": "0.005 - 0.3",
+      "Distribusi": "log-seragam",
+      "Peran": "Lebar pita tanpa penalti (skala log harga)"
+    },
+    {
+      "Model": "SVR",
+      "Hyperparameter": "gamma",
+      "Rentang_nilai": "0.0005 - 0.05",
+      "Distribusi": "log-seragam",
+      "Peran": "Jangkauan kernel RBF"
+    },
+    {
+      "Model": "SVR",
+      "Hyperparameter": "total / per_m2",
+      "Rentang_nilai": "kategorikal (seragam)",
+      "Distribusi": "Representasi target: log harga atau log harga per m² bangunan",
+      "Peran": null
+    },
+    {
+      "Model": "SVR",
+      "Hyperparameter": "0 - 1",
+      "Rentang_nilai": "seragam",
+      "Distribusi": "Bobot sampel (harga/median)^alpha; 0 = tanpa bobot",
+      "Peran": null
+    },
+    {
+      "Model": "Random Forest",
+      "Hyperparameter": "n_estimators",
+      "Rentang_nilai": "100 - 500 (langkah 50)",
+      "Distribusi": "bilangan bulat seragam",
+      "Peran": "Jumlah pohon"
+    },
+    {
+      "Model": "Random Forest",
+      "Hyperparameter": "max_depth",
+      "Rentang_nilai": "5 - 30",
+      "Distribusi": "bilangan bulat seragam",
+      "Peran": "Kedalaman maksimum pohon"
+    },
+    {
+      "Model": "Random Forest",
+      "Hyperparameter": "min_samples_leaf",
+      "Rentang_nilai": "1 - 20",
+      "Distribusi": "bilangan bulat seragam",
+      "Peran": "Jumlah sampel minimum di daun (regularisasi)"
+    },
+    {
+      "Model": "Random Forest",
+      "Hyperparameter": "max_features",
+      "Rentang_nilai": "0.2 - 1.0",
+      "Distribusi": "seragam",
+      "Peran": "Porsi fitur yang diacak di setiap pemisahan"
+    },
+    {
+      "Model": "Random Forest",
+      "Hyperparameter": "total / per_m2",
+      "Rentang_nilai": "kategorikal (seragam)",
+      "Distribusi": "Representasi target: log harga atau log harga per m² bangunan",
+      "Peran": null
+    },
+    {
+      "Model": "Random Forest",
+      "Hyperparameter": "0 - 1",
+      "Rentang_nilai": "seragam",
+      "Distribusi": "Bobot sampel (harga/median)^alpha; 0 = tanpa bobot",
+      "Peran": null
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Hyperparameter": "learning_rate",
+      "Rentang_nilai": "0.01 - 0.2",
+      "Distribusi": "log-seragam",
+      "Peran": "Besar langkah boosting"
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Hyperparameter": "max_iter",
+      "Rentang_nilai": "100 - 1000 (langkah 50)",
+      "Distribusi": "bilangan bulat seragam",
+      "Peran": "Jumlah pohon boosting"
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Hyperparameter": "max_leaf_nodes",
+      "Rentang_nilai": "7 - 63",
+      "Distribusi": "bilangan bulat seragam",
+      "Peran": "Jumlah daun maksimum per pohon"
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Hyperparameter": "min_samples_leaf",
+      "Rentang_nilai": "5 - 80",
+      "Distribusi": "bilangan bulat seragam",
+      "Peran": "Jumlah sampel minimum di daun (regularisasi)"
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Hyperparameter": "l2_regularization",
+      "Rentang_nilai": "0.001 - 10",
+      "Distribusi": "log-seragam",
+      "Peran": "Regularisasi L2 nilai daun"
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Hyperparameter": "max_features",
+      "Rentang_nilai": "0.3 - 1.0",
+      "Distribusi": "seragam",
+      "Peran": "Porsi fitur yang dipertimbangkan per pemisahan"
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Hyperparameter": "total / per_m2",
+      "Rentang_nilai": "kategorikal (seragam)",
+      "Distribusi": "Representasi target: log harga atau log harga per m² bangunan",
+      "Peran": null
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Hyperparameter": "0 - 1",
+      "Rentang_nilai": "seragam",
+      "Distribusi": "Bobot sampel (harga/median)^alpha; 0 = tanpa bobot",
+      "Peran": null
+    }
+  ],
+  "anggaran": [
+    {
+      "Model": "Linear Regression",
+      "Metode_tuning": "Tanpa tuning (baseline)",
+      "Jumlah_trial": 1
+    },
+    {
+      "Model": "Ridge",
+      "Metode_tuning": "Grid Search",
+      "Jumlah_trial": 48
+    },
+    {
+      "Model": "SVR",
+      "Metode_tuning": "Bayesian Optimization (TPE)",
+      "Jumlah_trial": 40
+    },
+    {
+      "Model": "Random Forest",
+      "Metode_tuning": "Bayesian Optimization (TPE)",
+      "Jumlah_trial": 40
+    },
+    {
+      "Model": "HistGradientBoosting",
+      "Metode_tuning": "Bayesian Optimization (TPE)",
+      "Jumlah_trial": 40
+    },
+    {
+      "Model": "HistGradientBoosting (pembanding metode)",
+      "Metode_tuning": "Random Search",
+      "Jumlah_trial": 40
+    }
+  ],
+  "aturan_keputusan": {
+    "preprocessing": "MAE 15 fold turun DAN unggul >= 12/15 fold; TE hierarkis: MAE normal <= +0,5% DAN MAE kecamatan tidak dikenal turun",
+    "model_final": "1) kandidat harus terbukti lebih baik daripada baseline Linear Regression pada 15 fold (MAE turun dan unggul >= 12/15); 2) di antara kandidat layak dipilih MAE 15 fold terendah; 3) jika kandidat teratas tidak terbukti lebih baik daripada kandidat kedua, dipilih kandidat dengan koefisien variasi MAE lebih rendah > 1 poin persen, atau yang lebih cepat dilatih bila koefisien variasinya setara (selisih <= 1 poin)"
+  },
+  "versi": {
+    "scikit-learn": "1.6.1",
+    "optuna": "5.1.0"
+  },
+  "hasil": {
+    "parameter_terbaik": {
+      "Ridge": {
+        "alpha_bobot": 0.5,
+        "pipa__model__alpha": 1.0,
+        "target": "per_m2"
+      },
+      "SVR": {
+        "pipa__model__C": 6.840192950467653,
+        "pipa__model__epsilon": 0.16464309492644866,
+        "pipa__model__gamma": 0.011170305291907852,
+        "target": "per_m2",
+        "alpha_bobot": 0.22800052437654406
+      },
+      "Random Forest": {
+        "pipa__model__n_estimators": 500,
+        "pipa__model__max_depth": 17,
+        "pipa__model__min_samples_leaf": 1,
+        "pipa__model__max_features": 0.6216316699305664,
+        "target": "per_m2",
+        "alpha_bobot": 0.5862693560142881
+      },
+      "HistGradientBoosting": {
+        "pipa__model__learning_rate": 0.058485517522248,
+        "pipa__model__max_iter": 550,
+        "pipa__model__max_leaf_nodes": 54,
+        "pipa__model__min_samples_leaf": 10,
+        "pipa__model__l2_regularization": 0.05946725078984827,
+        "pipa__model__max_features": 0.9355611851154986,
+        "target": "per_m2",
+        "alpha_bobot": 0.3083683981406081
+      }
+    },
+    "model_final": "C2 HGB parameter M4",
+    "alasan_model_final": "akurasi setara dengan HistGradientBoosting (Optuna) (tidak terbukti berbeda) dan lebih stabil (CV 19.7% vs 22.3%)",
+    "langkah_keputusan": [
+      "Kandidat layak (terbukti lebih baik daripada baseline pada 15 fold): ['HistGradientBoosting (Optuna)', 'C2 HGB parameter M4', 'Random Forest (Optuna)', 'SVR (Optuna)']",
+      "HistGradientBoosting (Optuna) vs C2 HGB parameter M4: MAE -1.81%, unggul 10/15 -> tidak terbukti lebih baik",
+      "Koefisien variasi 22.3% vs 19.7%; waktu latih 4.11 vs 1.99 detik per fold",
+      "MODEL FINAL: C2 HGB parameter M4 — akurasi setara dengan HistGradientBoosting (Optuna) (tidak terbukti berbeda) dan lebih stabil (CV 19.7% vs 22.3%)"
+    ],
+    "model_final_estimator": "ModelHarga(fitur=['land_size_m2', 'building_size_m2', 'building_land_ratio',\n                  'electricity_va', 'bedrooms', 'bathrooms', 'carports',\n                  'maid_bedrooms', 'maid_bathrooms', 'floors', 'building_age',\n                  'garages', 'facility_count', 'dist_to_center_km', 'city',\n                  'district', 'certificate', 'property_condition',\n                  'building_orientation', 'furnishing', 'luas_per_kamar',\n                  'rasio_kamar_ma...\n                                                                  <__main__.PilihKolom object at 0x7e2ab8794770>),\n                                                                 ('te_district',\n                                                                  Pipeline(steps=[('imputer',\n                                                                                   SimpleImputer(fill_value='Tidak '\n                                                                                                            'diketahui',\n                                                                                                 strategy='constant')),\n                                                                                  ('te',\n                                                                                   TargetEncoder(random_state=42,\n                                                                                                 target_type='continuous'))]),\n                                                                  <__main__.PilihKolom object at 0x7e2ab87948f0>)])),\n                                ('model',\n                                 HGBKategorikal(l2_regularization=1.0,\n                                                learning_rate=0.1,\n                                                min_samples_leaf=10))]),\n           target='per_m2')"
+  }
+}

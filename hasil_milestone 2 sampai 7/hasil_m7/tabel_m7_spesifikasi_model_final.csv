@@ -1,0 +1,14 @@
+,Nilai
+Model final,C2 HGB parameter M4
+Alasan pemilihan (Bagian 6.13),akurasi setara dengan HistGradientBoosting (Optuna) (tidak terbukti berbeda) dan lebih stabil (CV 19.7% vs 22.3%)
+Estimator,"HGBKategorikal(l2_regularization=1.0, learning_rate=0.1, min_samples_leaf=10)"
+Target,per_m2
+alpha_bobot,0.0
+Pengali IQR anomali,3.0
+Pembersihan nilai tidak wajar,False
+Rumah training / anomali dibuang / dipakai,"2,841 / 18 / 2,823"
+Fitur input (konfigurasi),23
+Fitur terpilih,"land_size_m2, building_size_m2, building_land_ratio, electricity_va, bedrooms, bathrooms, maid_bedrooms, maid_bathrooms, floors, garages, facility_count, dist_to_center_km, city, district, property_condition, building_orientation, luas_per_kamar, rasio_kamar_mandi"
+Dimensi input model,18
+Waktu latih (detik),2.52
+Ukuran file model_final.joblib (KB),1908.7

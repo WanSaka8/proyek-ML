@@ -1,0 +1,4 @@
+,Konfigurasi_MAE_terendah,Konfigurasi_dipilih,MAE_dipilih,Dimensi_input_dipilih
+Linear Regression,Ref: Fitur M1/M2,Ref: Fitur M1/M2,1218035827.5455003,106.8
+Gradient Boosting (tuned M1),D: Engineered + Selected,D: Engineered + Selected,1129721500.857185,34.4
+SVR (tuned),Ref: Fitur M1/M2,B: Engineered,1232723243.3541374,53.6

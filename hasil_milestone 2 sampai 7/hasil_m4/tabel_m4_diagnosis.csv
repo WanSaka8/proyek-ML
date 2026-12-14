@@ -1,0 +1,6 @@
+Pertanyaan,Jawaban berbasis hasil
+1. Model mana yang memiliki performa terbaik?,"Gradient Boosting (tuned M1) dengan konfigurasi 'D: Engineered + Selected': MAE Rp1.130 miliar ± 0.271, R² 0.681, MAPE 24.11%"
+2. Apa kelemahan model tersebut?,"Koefisien variasi MAE antar-fold 24.0%; celah MAE latih-validasi 77.8%; kota tersulit Jakarta Pusat (median APE 25.2%, 26 rumah)"
+3. Apakah terdapat pola kesalahan yang berulang?,Q1 diprediksi kemahalan 61.3% dan Q4 kemurahan 61.7% (regression to the mean); 5% kesalahan terbesar memiliki median harga/m² Rp7.29 juta vs Rp14.58 juta
+4. Apakah representasi fitur sudah sesuai dengan permasalahan?,"Model memprediksi harga total, padahal harga sangat bergantung pada luas; kategori dikodekan one-hot (kecamatan dengan target encoding), sehingga model pohon tidak dapat memakai kategori secara langsung; label noisy dilatih dengan kerugian kuadrat"
+5. Apakah masih terdapat pendekatan model yang belum dieksplorasi?,"Boosting berbasis histogram dengan kategori native, fungsi kerugian tahan outlier, representasi target harga per m², dan stacking"

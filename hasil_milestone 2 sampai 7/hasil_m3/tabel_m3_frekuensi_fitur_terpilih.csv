@@ -1,0 +1,24 @@
+,C | Linear Regression | k=10,C | Gradient Boosting (tuned M1) | k=13,C | SVR (tuned) | k=13,D | Linear Regression | k=18,D | Gradient Boosting (tuned M1) | k=18,D | SVR (tuned) | k=18
+bathrooms,5,5,5,5,5,5
+bedrooms,5,5,5,5,5,5
+building_age,0,2,2,2,2,2
+building_land_ratio,0,0,0,5,5,5
+building_orientation,0,1,1,1,1,1
+building_size_m2,5,5,5,5,5,5
+carports,1,5,5,5,5,5
+certificate,0,0,0,0,0,0
+city,5,5,5,5,5,5
+dist_to_center_km,0,0,0,5,5,5
+district,5,5,5,5,5,5
+electricity_va,0,0,0,5,5,5
+facility_count,0,0,0,5,5,5
+floors,5,5,5,5,5,5
+furnishing,0,3,3,0,0,0
+garages,0,4,4,2,2,2
+land_size_m2,5,5,5,5,5,5
+luas_per_kamar,0,0,0,5,5,5
+maid_bathrooms,5,5,5,5,5,5
+maid_bedrooms,5,5,5,5,5,5
+property_condition,4,5,5,5,5,5
+rasio_kamar_mandi,0,0,0,5,5,5
+usia_tidak_diketahui,0,0,0,0,0,0

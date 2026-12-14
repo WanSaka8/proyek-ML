@@ -1,0 +1,24 @@
+,Rumah 1,Rumah 2,Rumah 3
+land_size_m2,60.0,84.0,54.0
+building_size_m2,36.0,54.0,63.0
+building_land_ratio,0.6,0.6428571428571429,1.1666666666666667
+electricity_va,1300.0,1300.0,2200.0
+bedrooms,2.0,2.0,3.0
+bathrooms,1.0,2.0,2.0
+carports,1.0,0.0,1.0
+maid_bedrooms,0.0,1.0,0.0
+maid_bathrooms,0.0,0.0,0.0
+floors,1.0,1.0,2.0
+building_age,0.0,,0.0
+garages,0.0,1.0,0.0
+facility_count,5,2,13
+dist_to_center_km,19.558068035062707,28.03128192622455,16.209049948759166
+city, Bekasi, Tangerang, Bekasi
+district,Tanah Tinggi,Cisauk,Harapan Indah
+certificate,shm - sertifikat hak milik,,shm - sertifikat hak milik
+property_condition,baru,,baru
+building_orientation,barat,,utara
+furnishing,unfurnished,unfurnished,unfurnished
+luas_per_kamar,18.0,27.0,21.0
+rasio_kamar_mandi,0.5,1.0,0.6666666666666666
+usia_tidak_diketahui,0,1,0

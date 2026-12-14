@@ -1,0 +1,9 @@
+Milestone,Fokus,Model,MAE_GroupKFold5,MAE_15fold,MAE_test,Keputusan
+M1 (UTS),"Baseline, kandidat awal, GroupKFold",Linear Regression (model final M1),1218035827.5455003,1233651044.658372,2224075756.9332023,Dipilih karena selisih dengan GB tuned < 1 std antar-fold
+M1 (UTS),Tuning ensemble,Gradient Boosting tuned (MAE terendah M1),1130542679.5570188,,,"Kandidat terkuat, dibawa ke M2-M3"
+M2,Model margin-based dan probabilistik,"SVR tuned (GPR: 1,238 miliar)",1232624095.3153827,,,Tidak lebih baik daripada baseline
+M3,Feature engineering dan selection,GB tuned + konfigurasi D,1129721500.857185,,,Setara fitur M1 dengan sepertiga dimensi; menjadi Experiment A M4
+M4,Model lanjutan dan representasi target,C2: HGB tuned + target per m²,1064145068.3777558,1084085847.7799017,,Terbukti lebih baik daripada A; rekomendasi P12
+M5,Diagnosis kegagalan,C2 (didiagnosis),,1084085847.7799017,,"Overfitting, rumah mewah, ketergantungan kecamatan; rencana M6"
+M6,Tuning dan pemilihan model,C2 HGB parameter M4 (model final),1064145068.3777558,1084085847.7799017,,akurasi setara dengan HistGradientBoosting (Optuna) (tidak terbukti berbeda) dan lebih stabil (CV 19.7% vs 22.3%)
+M7,"Evaluasi akhir, interpretasi, robustness",C2 HGB parameter M4 (test set),,,1879338201.8550477,"Test MAE 822,862,542 – 3,738,736,573 (CI95)"

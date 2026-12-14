@@ -1,0 +1,7 @@
+Temuan,Observasi (bukti)
+T1 Kesalahan terkonsentrasi pada sebagian kecil rumah,"5% rumah dengan kesalahan terbesar menyumbang 62.2% total kesalahan absolut; PPE20 = 61.1%, sangat meleset (>50%) = 7.6%"
+T2 Segmen dengan performa terburuk,"Jakarta Selatan (Kota, n=197): median APE 18.8%, bias -2.7%"
+T3 Bias sistematis menurut rentang harga,Median residual log desil harga aktual terendah +0.115 dan tertinggi -0.072
+T4 Indikasi fit model,Pada 100% data latih: MAE latih 0.168 M vs validasi 1.064 M (celah 84.2%); MAE validasi turun 3.88% dari 80% ke 100% data → overfitting (celah latih–validasi besar)
+T5 Sensitivitas terhadap keputusan preprocessing,Pengali IQR terbaik 5.0 (MAE -2.63% vs bawaan 3); rentang MAE antar-pengali 1.036–1.160 M
+T6 Stabilitas dan robustness,Koefisien variasi MAE pada 20 fold 19.5%; gangguan paling berpengaruh: Kecamatan tidak dikenal (+17.4% MAE)

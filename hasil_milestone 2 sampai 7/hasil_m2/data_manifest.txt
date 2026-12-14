@@ -1,0 +1,6 @@
+file=jabodetabek_house_price.csv
+md5=6965a83e316713b5d7565dec3590e17a
+baris=3553
+kolom=27
+sumber=https://www.kaggle.com/datasets/nafisbarizki/daftar-harga-rumah-jabodetabek
+tanggal_unduh=2026-12-14

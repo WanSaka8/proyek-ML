@@ -1,0 +1,51 @@
+Keterangan,Nilai
+V1 MAE LR GroupKFold sama dengan Milestone 1,True
+V2 Jumlah rumah training / test (dikunci),2841 / 711
+M2-1 MAE LR (Rp),"1,218,035,828 ± 254,229,337"
+M2-2 MAE GB tuned M1 (Rp),"1,130,542,680 ± 283,067,335"
+M2-3 MAE SVR default (Rp),"1,377,312,573"
+M2-4 Parameter SVR terbaik,"{'C': 3.9879, 'epsilon': 0.01, 'gamma': 0.005}"
+M2-5 MAE SVR tuned (Rp),"1,232,624,095 ± 229,748,615"
+M2-6 MAE GPR (Rp),"1,238,124,775 ± 223,052,298"
+M2-7 Cakupan IK95 GPR (%),93.9
+M2-8 Model terbaik per metrik,"{'MAE': 'Gradient Boosting (tuned M1)', 'RMSE': 'Gradient Boosting (tuned M1)', 'R2': 'Gradient Boosting (tuned M1)', 'MAPE': 'Gradient Boosting (tuned M1)'}"
+M2-9 Model tambahan terbaik (dipakai di M3),SVR (tuned)
+M3-1 Jumlah fitur A / M1 / B,16 / 20 / 23
+M3-2 k terpilih,"{'C | Gradient Boosting (tuned M1)': 13, 'C | Linear Regression': 10, 'C | SVR (tuned)': 13, 'D | Gradient Boosting (tuned M1)': 18, 'D | Linear Regression': 18, 'D | SVR (tuned)': 18}"
+M3-3 Model + konfigurasi terbaik,Gradient Boosting (tuned M1) | D: Engineered + Selected
+M4-1 Experiment A (model | konfigurasi | k),Gradient Boosting (tuned M1) | D: Engineered + Selected | 18
+M4-2 Parameter HGB terbaik,"{'min_samples_leaf': 10, 'max_leaf_nodes': 31, 'max_iter': 500, 'max_features': 1.0, 'learning_rate': 0.1, 'l2_regularization': 1.0}"
+M4-3 Eksperimen M4 dengan MAE terendah,C2: HGB tuned + target per m²
+M4-4 Rekomendasi model untuk P12,C2: HGB tuned + target per m²
+M5-1 Model yang didiagnosis,C2: HGB tuned + target per m²
+M5-2 PPE10 / PPE20 / sangat meleset >50% (%),36.4 / 61.1 / 7.6
+M5-3 Porsi kesalahan absolut dari 5% rumah teratas (%),62.2
+M5-4 Segmen tersulit,"Jakarta Selatan (Kota), MdAPE 18.8%"
+M5-5 Celah latih-validasi pada 100% data (%),84.2
+M5-6 CV MAE 20 fold stabilitas (%),19.5
+M5-7 Gangguan paling berpengaruh,Kecamatan tidak dikenal (+17.4% MAE)
+R1 Jumlah run M2 / M3 / M4 / M5,29 / 33 / 21 / 13
+R2 MD5 dataset,6965a83e316713b5d7565dec3590e17a
+"R3 Waktu jalan notebook (menit, termasuk upload kaggle.json)",32.6
+M3 MAE Linear Regression | A: Original (Rp),"1,246,113,702 ± 233,183,161 (dimensi 103)"
+M3 MAE Linear Regression | Ref: Fitur M1/M2 (Rp),"1,218,035,828 ± 254,229,337 (dimensi 107)"
+M3 MAE Linear Regression | B: Engineered (Rp),"1,238,191,042 ± 224,633,780 (dimensi 54)"
+M3 MAE Linear Regression | C: Selected (dari A) (Rp),"1,240,946,790 ± 252,216,271 (dimensi 80)"
+M3 MAE Linear Regression | D: Engineered + Selected (Rp),"1,233,843,957 ± 222,437,706 (dimensi 34)"
+M3 MAE Gradient Boosting (tuned M1) | A: Original (Rp),"1,273,117,427 ± 318,261,989 (dimensi 103)"
+M3 MAE Gradient Boosting (tuned M1) | Ref: Fitur M1/M2 (Rp),"1,130,542,680 ± 283,067,335 (dimensi 107)"
+M3 MAE Gradient Boosting (tuned M1) | B: Engineered (Rp),"1,138,523,708 ± 270,793,159 (dimensi 54)"
+M3 MAE Gradient Boosting (tuned M1) | C: Selected (dari A) (Rp),"1,282,837,193 ± 324,781,134 (dimensi 88)"
+M3 MAE Gradient Boosting (tuned M1) | D: Engineered + Selected (Rp),"1,129,721,501 ± 270,616,969 (dimensi 34)"
+M3 MAE SVR (tuned) | A: Original (Rp),"1,275,356,496 ± 204,218,553 (dimensi 103)"
+M3 MAE SVR (tuned) | Ref: Fitur M1/M2 (Rp),"1,232,624,095 ± 229,748,615 (dimensi 107)"
+M3 MAE SVR (tuned) | B: Engineered (Rp),"1,232,723,243 ± 205,809,572 (dimensi 54)"
+M3 MAE SVR (tuned) | C: Selected (dari A) (Rp),"1,261,152,339 ± 231,865,406 (dimensi 88)"
+M3 MAE SVR (tuned) | D: Engineered + Selected (Rp),"1,246,742,045 ± 212,496,229 (dimensi 34)"
+M4 A: Previous best (Rp),"MAE 1,129,721,501 ± 270,616,969 | R2 0.681 | vs A +0.00% (0/5 fold)"
+M4 B1: HGB (default) (Rp),"MAE 1,151,074,637 ± 268,135,524 | R2 0.668 | vs A +1.89% (1/5 fold)"
+M4 B1: HGB (tuned) (Rp),"MAE 1,127,676,726 ± 293,106,002 | R2 0.670 | vs A -0.18% (2/5 fold)"
+M4 B2: HGB loss absolute_error (Rp),"MAE 1,165,363,280 ± 293,893,439 | R2 0.643 | vs A +3.15% (0/5 fold)"
+M4 B3: A + target harga per m² (Rp),"MAE 1,094,965,802 ± 268,312,655 | R2 0.688 | vs A -3.08% (3/5 fold)"
+M4 C1: Stacking (LR + HGB + M2) (Rp),"MAE 1,130,363,690 ± 241,661,168 | R2 0.679 | vs A +0.06% (4/5 fold)"
+M4 C2: HGB tuned + target per m² (Rp),"MAE 1,064,145,068 ± 226,697,779 | R2 0.711 | vs A -5.80% (4/5 fold)"

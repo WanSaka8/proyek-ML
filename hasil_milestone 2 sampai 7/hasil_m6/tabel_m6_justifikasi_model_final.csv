@@ -1,0 +1,8 @@
+Pertimbangan,Hasil_dan_alasan
+Performa,"MAE 15 fold 1,084,085,848 (-12.12% terhadap baseline, unggul 15/15; +0.00% terhadap C2 parameter M4, unggul 0/15); GroupKFold-5 utama 1,064,145,068; R² 0.681; MAPE 23.65%"
+Stabilitas,"Koefisien variasi MAE 15 fold 19.7% (cukup stabil), MAE per fold 695,653,782–1,551,734,874; baseline 18.7%, C2 parameter M4 19.7%"
+Kompleksitas,"18 kolom input dari 18 fitur, ukuran model 1,899 KB, 0 hyperparameter di-tuning; celah latih-validasi 84.2% (C2 parameter M4 84.2%, baseline 26.2%)"
+Efisiensi,Waktu latih 1.99 detik per fold (21.7× baseline); prediksi 135.2 ms per 1.000 rumah; tidak di-tuning ulang di Milestone 6
+Kesesuaian dengan tujuan proyek,Median APE 15.0% dan 62.1% rumah diprediksi dalam ±20% (baseline 18.2% dan 54.7%); satu estimator menerima data mentah dan menghasilkan harga dalam Rupiah
+Keterbatasan,Celah latih-validasi masih 84.2%; MAE per fold bervariasi 0.70–1.55 miliar; skor CV terbaik tuning optimis karena dipilih dari banyak trial
+Alasan pemilihan,akurasi setara dengan HistGradientBoosting (Optuna) (tidak terbukti berbeda) dan lebih stabil (CV 19.7% vs 22.3%)

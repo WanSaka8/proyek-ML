@@ -1,0 +1,6 @@
+Model,Keluarga,Peran,Konfigurasi_fitur,Preprocessing
+Linear Regression,Linear,Baseline (tanpa tuning),M1 (20 fitur),"IQR 3, tanpa pembersihan (tetap seperti Milestone 1)"
+Ridge,Linear teregularisasi,Kandidat tuning,M1 (20 fitur),"IQR 3.0, pembersihan False"
+SVR,Kernel / margin-based,Kandidat tuning,"B (23 kolom, TE kecamatan)","IQR 3.0, pembersihan False, TE hierarkis"
+Random Forest,Ensemble bagging,Kandidat tuning,"D (MI k=18, TE kecamatan)","IQR 3.0, pembersihan False, TE hierarkis"
+HistGradientBoosting,Ensemble boosting,Kandidat tuning,"D (MI k=18, TE kecamatan, kategori native)","IQR 3.0, pembersihan False, TE hierarkis"
