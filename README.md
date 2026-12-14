@@ -8,7 +8,7 @@
 | Joni Fernando S | 231111598 |
 | Percaya Mendrofa | 231110553 |
 
-Kelas: [diisi]
+Kelas: IF-A
 
 Proyek ini membangun model regresi (*classical machine learning*) untuk mengestimasi harga wajar rumah tapak di
 Jabodetabek berdasarkan ukuran, fasilitas, legalitas, kondisi, dan lokasi rumah.
